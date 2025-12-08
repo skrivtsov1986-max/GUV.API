@@ -1,0 +1,22 @@
+﻿@using Intrastructure.Data
+@model IEnumerable<GUVRole>
+<h2>Roles</h2>
+<form method="post" action="/Role/Create">
+    <input name="roleName" />
+    <button type="submit" class="w-100 btn btn-lg btn-primary">Create</button>
+    
+</form>
+
+<table class="table">
+    @foreach (var r in Model)
+    {
+    <tr>
+        <td>@r.Name</td>
+        <td>
+            <button asp-action="Edit" asp-route-id="@r.Id">Edit</button>
+            <button asp-action="Delete" asp-route-id="@r.Id">Delete</button>
+            <button asp-controller="RoleClaims" asp-action="Index" asp-route-roleId="@r.Id">Claims</button>
+        </td>
+    </tr>
+    }
+</table>

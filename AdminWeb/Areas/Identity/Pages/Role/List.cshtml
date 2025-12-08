@@ -1,0 +1,138 @@
+﻿@page
+@model AdminWeb.Areas.Identity.Pages.Role.ListModel
+@using Infrastructure
+@using Microsoft.AspNetCore.Authorization;
+@attribute [Authorize(Roles = $"{GlobalSettings.AdminRole},{GlobalSettings.DebugRole}")]
+@{
+    ViewData["Title"] = "Роли";
+}
+<div class="text-center">
+    <h4 class="display-8">Редактирование ролей</h4>
+</div>
+<hr />
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <h5>Создание новой роли</h5>
+                
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.RoleName" class="form-control" autocomplete="rolename" aria-required="true" placeholder="Название роли" />
+                    <label asp-for="Input.RoleName">Роль</label>
+                    <span asp-validation-for="Input.RoleName" class="text-danger"></span>
+                </div>
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Добавить</button>
+            </form>
+        </div>
+        <div class="col-md-4">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        Список ролей
+                    </tr>
+                    <tr>
+                        <th scope="col">Код</th>
+                        <th scope="col">Название</th>
+                        <th scope="col">Кол-во доступов</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Roles != null && Model.Roles.Any())
+                    {
+
+                        @foreach (var role in Model.Roles)
+                        {
+                            <tr>
+                                <form method="post">
+                                <th scope="row"> 
+                                    @role.RoleId
+                                </th>
+                                <td>
+                                    @role.RoleName
+                                    <input class="form-control" type="hidden" name="id" value="@role.RoleId" />
+                                </td>
+                                <td>@role.ClaimsCount</td>
+                                <td>
+                                    <div style="display :flex; justify-content: center; gap: 10px">
+                                    <button class="btn btn-primary"
+                                            asp-area="Identity"
+                                            asp-page="/Role/Detail"
+                                            asp-page-handler="Open"
+                                            asp-route-RoleId="@role.RoleId">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+                                            <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z" />
+                                        </svg>
+                                    </button>
+                                    <button 
+                                        asp-page-handler="Delete" 
+                                        onclick="return confirm('Вы уверены, что хотите удалить роль @role.RoleName ?');"
+                                        class="btn btn-danger">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                        </svg>
+                                    </button>
+                                    </div>
+                                </td>
+
+
+                                </form>
+                            </tr>
+                           
+
+                        }
+
+
+                    }
+                    else
+                    {
+                        <p>Роли не найдены.</p>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    const myButton = document.querySelector('button[name="deleteButton"]');
+    console.log(myButton);
+            async function handleDelete()
+            {
+                          console.log('Начало асинхронной операции...');
+    // Пример: имитация задержки с помощью setTimeout
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('Асинхронная операция завершена.');
+                /*const result = await Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You will not be able to revert this!',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                  });
+
+                  if (result.isConfirmed) {
+
+                    return true; // Indicate successful confirmation
+                  } else {
+
+                    return false; // Indicate cancellation
+                  }*/
+            }
+
+            if (myButton) {
+      myButton.onclick = //handleDelete;
+      function(){ return alert("preved, medved");}
+      console.error('Обработчик присовен!');
+    } else {
+      console.error('Кнопка с именем "имя_кнопки" не найдена!');
+    }
+
+</script>

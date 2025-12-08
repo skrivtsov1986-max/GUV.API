@@ -1,0 +1,25 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Ошибка";
+}
+
+<h1 class="text-danger">Ошибка</h1>
+<h2 class="text-danger">Произошла ошибка при обработке запроса</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Режим разработки</h3>
+<p>
+    При переходе в окружение <strong>Development</strong> отображается подробная информация о произошедшей ошибке.
+</p>
+<p>
+    <strong>Окружение "Development" не следует включать для развёрнутых приложений.</strong> 
+    Это может привести к отображению конфиденциальной информации из исключений для конечных пользователей.
+    Для локальной отладки включите окружение <strong>Development</strong>, установив переменную среды <strong>ASPNETCORE_ENVIRONMENT</strong> на значение <strong>Development</strong> и перезапустив приложение
+</p>
